@@ -15,7 +15,14 @@ const FB_EVENTS_SRC = 'https://connect.facebook.net/en_US/fbevents.js';
  * threw "Invalid or unexpected token" on every page and took the pixel with it.
  * Trim, then verify, then use.
  */
-const RAW_FB_PIXEL_ID = (process.env.NEXT_PUBLIC_FB_PIXEL_ID || '883179307835842').trim();
+// weblyx.cz uses its own pixel, fixed here so a stale NEXT_PUBLIC_FB_PIXEL_ID
+// on Vercel cannot override it. seitelyx.de still reads the env variable.
+const WEBLYX_CZ_PIXEL_ID = '1135496859350014';
+const RAW_FB_PIXEL_ID = (
+  process.env.NEXT_PUBLIC_DOMAIN === 'seitelyx.de'
+    ? process.env.NEXT_PUBLIC_FB_PIXEL_ID || '883179307835842'
+    : WEBLYX_CZ_PIXEL_ID
+).trim();
 const FB_PIXEL_ID = /^\d+$/.test(RAW_FB_PIXEL_ID) ? RAW_FB_PIXEL_ID : '';
 
 export function FacebookPixel() {
