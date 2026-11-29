@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { turso } from '@/lib/turso';
-import { GoPay } from '@/lib/gopay';
 import { generateInvoicePDF, uploadInvoicePDF, generateInvoiceNumber } from '@/lib/pdf-invoice';
 import { sendInvoiceEmail } from '@/lib/email/send-invoice';
 import { upsertClientFromInvoice } from '@/lib/turso/clients';
@@ -254,7 +253,7 @@ export async function POST(request: NextRequest) {
         to: input.client_email,
         invoiceNumber: nextInvoiceNumber,
         clientName: input.client_name,
-        amountCzk: GoPay.halereToCzk(amountWithVat),
+        amountCzk: (amountWithVat) / 100,
         dueDate: new Date(dueDate * 1000),
         pdfUrl,
         pdfBytes, // Pass PDF bytes to avoid re-fetching
@@ -286,7 +285,7 @@ export async function POST(request: NextRequest) {
         vat_rate: invoice.vat_rate,
         vat_amount: invoice.vat_amount,
         amount_with_vat: invoice.amount_with_vat,
-        amount_czk: GoPay.halereToCzk(invoice.amount_with_vat as number),
+        amount_czk: (invoice.amount_with_vat as number) / 100,
         currency: invoice.currency,
         issue_date: invoice.issue_date,
         due_date: invoice.due_date,

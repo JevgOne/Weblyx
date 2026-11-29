@@ -333,7 +333,6 @@ export default function NewInvoicePage() {
                   <SelectContent>
                     <SelectItem value="bank_transfer">Bankovní převod</SelectItem>
                     <SelectItem value="card">Platební kartou</SelectItem>
-                    <SelectItem value="gopay">GoPay</SelectItem>
                     <SelectItem value="cash">Hotově</SelectItem>
                   </SelectContent>
                 </Select>

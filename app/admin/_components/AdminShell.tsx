@@ -55,7 +55,6 @@ const NAV: NavGroup[] = [
     items: [
       { label: "Ceník", href: "/admin/content/pricing", permission: "content", subtitle: "Balíčky, hodiny a sazba" },
       { label: "Slevové kódy", href: "/admin/promo-codes", permission: "promo_codes", subtitle: "Promo kódy a jejich platnost" },
-      { label: "Platby", href: "/admin/payments", permission: "payments", subtitle: "Přijaté a čekající platby" },
       { label: "Faktury", href: "/admin/invoices", permission: "invoices", subtitle: "Vystavené faktury" },
     ],
   },

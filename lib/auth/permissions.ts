@@ -16,7 +16,6 @@ export type Permission =
   | 'blog'
   | 'reviews'
   | 'promo_codes'
-  | 'payments'
   | 'invoices'
   | 'web_analyzer'
   | 'lead_generation'
@@ -39,7 +38,6 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     'blog',
     'reviews',
     'promo_codes',
-    'payments',
     'invoices',
     'web_analyzer',
     'lead_generation',
@@ -61,7 +59,6 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     'blog',
     'reviews',
     'promo_codes',
-    'payments',
     'invoices',
     'web_analyzer',
     'lead_generation',

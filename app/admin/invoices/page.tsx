@@ -23,7 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowLeft, Search, Filter, FileText, Calendar, CheckCircle2, AlertCircle, Clock, Download, ExternalLink, Send, CreditCard, Loader2, Receipt } from "lucide-react";
+import { ArrowLeft, Search, Filter, FileText, Calendar, CheckCircle2, AlertCircle, Clock, Download, Send, CreditCard, Loader2, Receipt } from "lucide-react";
 import type { InvoiceStatus, InvoiceType } from "@/types/payments";
 
 interface Invoice {
@@ -504,16 +504,6 @@ export default function AdminInvoicesPage() {
                               className="text-green-600"
                             >
                               <Receipt className="h-4 w-4" />
-                            </Button>
-                          )}
-                          {invoice.payment_id && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => router.push(`/admin/payments?invoice_id=${invoice.id}`)}
-                              title="Zobrazit platbu"
-                            >
-                              <ExternalLink className="h-4 w-4" />
                             </Button>
                           )}
                         </div>

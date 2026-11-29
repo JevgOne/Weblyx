@@ -29,7 +29,6 @@ const PUBLIC_RULES: Rule[] = [
   // GET is the scheduler (it checks the cron secret); POST is the admin's
   // "run now" button and needs a session like the rest.
   { path: '/api/google-marketing/cron', methods: ['GET'], exact: true },
-  { path: '/api/payments/webhook' },
   // Published content. Their write handlers check the session themselves and
   // are covered by the permission table below.
   { path: '/api/cms', methods: ['GET'] },
@@ -67,7 +66,6 @@ const PERMISSION_RULES: Array<{ path: string; permission: Permission }> = [
   { path: '/api/services', permission: 'content' },
   { path: '/api/revalidate', permission: 'content' },
   { path: '/api/promo-code', permission: 'promo_codes' },
-  { path: '/api/payments', permission: 'payments' },
   { path: '/api/invoices', permission: 'invoices' },
   { path: '/api/eroweb', permission: 'eroweb' },
   { path: '/api/google-ads', permission: 'stats' },

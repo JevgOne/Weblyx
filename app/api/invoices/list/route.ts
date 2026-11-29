@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { turso } from '@/lib/turso';
-import { GoPay } from '@/lib/gopay';
 import type { InvoiceStatus, InvoiceType } from '@/types/payments';
 
 /**
@@ -151,7 +150,7 @@ export async function GET(request: NextRequest) {
         vat_rate: invoice.vat_rate,
         vat_amount: invoice.vat_amount,
         amount_with_vat: invoice.amount_with_vat,
-        amount_czk: GoPay.halereToCzk(invoice.amount_with_vat as number),
+        amount_czk: (invoice.amount_with_vat as number) / 100,
         currency: invoice.currency,
         issue_date: invoice.issue_date,
         due_date: invoice.due_date,
